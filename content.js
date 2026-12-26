@@ -5,7 +5,7 @@ const SITE = {
   name: "Sagnik Basak",
   tagline: "Yoga and art teacher, Oum Yoga Peeth, Siliguri",
   intro: "I have 15 years of experience in yoga. I teach yoga and art at our own Oum Yoga Peeth and organise yoga competitions there.",
-  profilePhoto: "images/profile.jpeg",
+  profilePhoto: "profile.jpeg",
   email: "sagnik3000@gmail.com",
   phone: "",
   highlights: [["15", "years in yoga"], ["2nd", "place, Uttarbanga Yoga Mahotsav 2023"], ["2×", "Annapurna climbs"]],
