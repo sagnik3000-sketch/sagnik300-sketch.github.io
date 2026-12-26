@@ -8,9 +8,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="bar"></div>
 <nav><a href="#top">Sagnik Basak</a><span><a href="#yoga">Yoga</a><a href="#competitions">Competitions</a><a href="#art">Art</a><a href="#mountains">Mountains</a><a href="#contact">Contact</a></span></nav>
 <header id="top"><div class="wrap hero">
-  <div><h1 id="name"></h1><p class="tag" id="tagline"></p><p id="intro"></p><a class="btn" href="#contact">Contact me</a></div>
+  <div><h1 id="name"></h1><p class="tag" id="tagline"></p><span id="role" aria-hidden="true"></span><p id="intro"></p><a class="btn" href="#contact">Contact me</a></div>
   <img id="me" alt="Sagnik Basak">
 </div><div class="wrap stats" id="stats"></div></header>
 
@@ -56,6 +57,53 @@ document.addEventListener("click", e => {
 });
 $("zoom").onclick = () => $("zoom").close();
 $("reach").innerHTML = `<a href="mailto:${SITE.email}">${SITE.email}</a>` + (SITE.phone ? `<br><a href="tel:${SITE.phone}">${SITE.phone}</a>` : "");
+
+// ---- Animation ----
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// typing words under your name (edit them here)
+const words = ["Yoga teacher", "Art teacher", "Competition organiser", "Mountain trekker"];
+if (calm) $("role").textContent = words.join(", ");
+else {
+  let w = 0, n = 0, step = 1;
+  (function type() {
+    n += step;
+    $("role").textContent = words[w].slice(0, n);
+    let wait = step > 0 ? 90 : 45;
+    if (n === words[w].length) { step = -1; wait = 1500; }
+    else if (n === 0) { step = 1; w = (w + 1) % words.length; }
+    setTimeout(type, wait);
+  })();
+}
+
+// sections fade in while scrolling
+document.documentElement.classList.add("js");
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("show"); seen.unobserve(e.target); }
+}), { threshold: 0.1 });
+document.querySelectorAll("h2, h3, li, .grid, .track").forEach(el => { el.classList.add("reveal"); seen.observe(el); });
+
+// numbers count up
+if (!calm) document.querySelectorAll("#stats b").forEach(b => {
+  const full = b.textContent, end = parseInt(full), rest = full.replace(end, "");
+  if (end < 5) return;
+  let i = 0;
+  const t = setInterval(() => { b.textContent = ++i + rest; if (i >= end) clearInterval(t); }, 90);
+});
+
+// slider moves by itself, pauses when touched or pointed at
+let paused = false;
+["pointerenter", "pointerdown", "focus"].forEach(ev => $("slides").addEventListener(ev, () => paused = true));
+["pointerleave", "blur"].forEach(ev => $("slides").addEventListener(ev, () => paused = false));
+if (!calm) setInterval(() => { if (!paused) move(1); }, 4000);
+
+// progress bar and highlighted menu item
+addEventListener("scroll", () => {
+  $("bar").style.width = scrollY / (document.body.scrollHeight - innerHeight) * 100 + "%";
+  let now = "";
+  document.querySelectorAll("section, footer").forEach(s => { if (s.getBoundingClientRect().top < innerHeight / 2) now = s.id; });
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + now));
+});
 </script>
 </body>
 </html>
