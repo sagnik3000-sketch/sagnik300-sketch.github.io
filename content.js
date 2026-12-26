@@ -4,7 +4,7 @@ const SITE = {
   name: "Sagnik Basak",
   tagline: "Yoga and art teacher at Oum Yoga Peeth, Siliguri",
   intro: "I have 15 years of experience in yoga. I teach yoga and art at Oum Yoga Peeth, our own yoga peeth.",
-  profilePhoto: "images/profile.png",
+  profilePhoto: "images/profile.jpeg",
   email: "sagnik3000@gmail.com",
   phone: "",   // add your number here if you want it to be public
 
