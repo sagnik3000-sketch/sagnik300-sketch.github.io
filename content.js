@@ -10,7 +10,7 @@ const SITE = {
   phone: "",
   highlights: [["15", "years in yoga"], ["2nd", "place, Uttarbanga Yoga Mahotsav 2023"], ["2×", "Annapurna climbs"]],
 
-  slides: [p("yoga-5.jpg", "Teaching at Oum Yoga Peeth"), p("teach2.jpg", "Asana practice"), p("teach3.jpg", "With my students")],
+  slides: [p("yoga-5.jpg", "Teaching at Oum Yoga Peeth"), p("teach2.jpg", "A"), p("teach3.jpg", "With my students")],
   studies: [
     ["Ongoing", "M.Sc.", "S-VYASA"],
     ["2025", "Diploma in Yoga (PGDY)", "Jadavpur University"],
