@@ -4,52 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sagnik Basak | Yoga and Art Teacher</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="#top" data-t="name"></a><span><a href="#yoga">Yoga</a><a href="#art">Art</a><a href="#contact">Contact</a></span></nav>
-<header id="top">
-  <div><h1 data-t="name"></h1><p class="tag" data-t="tagline"></p><p data-t="intro"></p></div>
+<nav><a href="#top">Sagnik Basak</a><span><a href="#yoga">Yoga</a><a href="#competitions">Competitions</a><a href="#art">Art</a><a href="#mountains">Mountains</a><a href="#contact">Contact</a></span></nav>
+<header id="top"><div class="wrap hero">
+  <div><h1 id="name"></h1><p class="tag" id="tagline"></p><p id="intro"></p><a class="btn" href="#contact">Contact me</a></div>
   <img id="me" alt="Sagnik Basak">
-</header>
-<section id="yoga">
+</div><div class="wrap stats" id="stats"></div></header>
+
+<section id="yoga"><div class="wrap">
   <h2>Yoga</h2>
-  <div class="slider">
-    <div class="track" id="slides" tabindex="0" aria-label="Yoga teaching photos"></div>
-    <button id="prev">Previous</button><button id="next">Next</button>
-  </div>
-  <h3>Study and experience</h3><p data-t="yoga.about"></p>
-  <ul id="yStudies"></ul>
-  <h3>Certifications</h3><div class="grid" id="certs"></div>
-</section>
-<section id="art">
-  <h2>Art</h2><p data-t="art.about"></p>
-  <ul id="aStudies"></ul>
-  <div class="grid" id="gallery"></div>
-</section>
-<footer id="contact"><h2>Contact</h2><p>Oum Yoga Peeth, Siliguri</p><p id="reach"></p></footer>
+  <div class="track" id="slides" tabindex="0"></div>
+  <button id="prev">Previous</button><button id="next">Next</button>
+  <h3>Study and experience</h3><ul id="studies"></ul>
+  <h3>Certifications</h3><div class="grid certs" id="certificates"></div>
+</div></section>
+<section id="competitions"><div class="wrap">
+  <h2>Competitions we host</h2><p>Yoga competitions I have conducted through Oum Yoga Peeth.</p>
+  <div class="grid" id="compGrid"></div>
+</div></section>
+<section id="art"><div class="wrap"><h2>Art</h2><p>I teach art at Oum Yoga Peeth.</p><div class="grid" id="artGrid"></div></div></section>
+<section id="mountains"><div class="wrap">
+  <h2>Mountains</h2><p>Mountain trekking, with certificates and prizes. I have climbed Annapurna twice.</p>
+  <div class="grid" id="trekGrid"></div>
+</div></section>
+<footer id="contact"><div class="wrap"><h2>Contact</h2><p>Oum Yoga Peeth, Siliguri</p><p id="reach"></p></div></footer>
+<dialog id="zoom"><img id="big" alt=""><button>Close</button></dialog>
+
 <script src="content.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-document.querySelectorAll("[data-t]").forEach(el =>
-  el.textContent = el.dataset.t.split(".").reduce((o, k) => o[k], SITE));
+["name","tagline","intro"].forEach(k => $(k).textContent = SITE[k]);
 $("me").src = SITE.profilePhoto;
-const fig = i => `<figure>${i.photo ? `<img src="${i.photo}" alt="${i.caption}">` : `<div class="empty">Add photo</div>`}<figcaption>${i.caption}</figcaption></figure>`;
-const row = s => `<li><b>${s.year}</b><span>${s.title}, ${s.place}</span></li>`;
-$("slides").innerHTML = SITE.yoga.slides.map(fig).join("");
-$("certs").innerHTML = SITE.yoga.certificates.map(fig).join("");
-$("gallery").innerHTML = SITE.art.gallery.map(fig).join("");
-$("yStudies").innerHTML = SITE.yoga.studies.map(row).join("");
-$("aStudies").innerHTML = SITE.art.studies.map(row).join("");
+$("stats").innerHTML = SITE.highlights.map(([n,t]) => `<p><b>${n}</b>${t}</p>`).join("");
+$("studies").innerHTML = SITE.studies.map(([y,t,pl]) => `<li><b>${y}</b><span><strong>${t}</strong><br>${pl}</span></li>`).join("");
+const fill = (id, list) => $(id).innerHTML = list.map(i =>
+  `<figure><div class="frame"><img src="${i.photo}" alt="${i.caption}" onerror="this.parentNode.classList.add('empty');this.remove()"></div><figcaption>${i.caption}</figcaption></figure>`).join("");
+fill("slides", SITE.slides); fill("certificates", SITE.certificates);
+fill("compGrid", SITE.competitions); fill("artGrid", SITE.art); fill("trekGrid", SITE.treks);
 const move = d => {
   const t = $("slides"), end = t.scrollWidth - t.clientWidth;
   let x = t.scrollLeft + d * t.clientWidth;
   if (x > end + 5) x = 0; else if (x < -5) x = end;
   t.scrollTo({ left: x, behavior: "smooth" });
 };
-$("prev").onclick = () => move(-1);
-$("next").onclick = () => move(1);
+$("prev").onclick = () => move(-1); $("next").onclick = () => move(1);
+document.addEventListener("click", e => {
+  if (e.target.matches(".frame img")) { $("big").src = e.target.src; $("zoom").showModal(); }
+});
+$("zoom").onclick = () => $("zoom").close();
 $("reach").innerHTML = `<a href="mailto:${SITE.email}">${SITE.email}</a>` + (SITE.phone ? `<br><a href="tel:${SITE.phone}">${SITE.phone}</a>` : "");
 </script>
 </body>
