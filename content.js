@@ -1,43 +1,32 @@
-// EDIT THIS FILE to change words and photos.
-// Add photos to the "images" folder, then write the path, e.g. photo: "images/class1.jpg"
+// EDIT words here. A photo appears automatically once a file with that exact name is in the "images" folder.
+// To add more, copy one line and change the file name and caption.
+const p = (file, caption) => ({ photo: "images/" + file, caption });
 const SITE = {
   name: "Sagnik Basak",
-  tagline: "Yoga and art teacher at Oum Yoga Peeth, Siliguri",
-  intro: "I have 15 years of experience in yoga. I teach yoga and art at Oum Yoga Peeth, our own yoga peeth.",
-  profilePhoto: "images/profile.jpeg",
+  tagline: "Yoga and art teacher, Oum Yoga Peeth, Siliguri",
+  intro: "I have 15 years of experience in yoga. I teach yoga and art at our own Oum Yoga Peeth and organise yoga competitions there.",
+  profilePhoto: "images/profile.png",
   email: "sagnik3000@gmail.com",
-  phone: "",   // add your number here if you want it to be public
+  phone: "",
+  highlights: [["15", "years in yoga"], ["2nd", "place, Uttarbanga Yoga Mahotsav 2023"], ["2×", "Annapurna climbs"]],
 
-  yoga: {
-    about: "Alongside teaching, I have studied yoga formally and continue with an M.Sc. at S-VYASA.",
-    slides: [
-      { photo: "", caption: "Teaching a class at Oum Yoga Peeth" },
-      { photo: "", caption: "Guiding asana practice" },
-      { photo: "", caption: "Students at the peeth" }
-    ],
-    studies: [
-      { year: "Ongoing", title: "M.Sc.", place: "S-VYASA" },
-      { year: "2025", title: "P.G. Diploma in Yoga (PGDY)", place: "J.U." },
-      { year: "2024", title: "Yoga Instructor Course (YIC)", place: "S-VYASA" },
-      { year: "2022–2023", title: "Yoga Visharad", place: "Sarbabharatiya Sangeet-O-Sanskriti Parishad" }
-    ],
-    certificates: [
-      { photo: "", caption: "Yoga Visharad" },
-      { photo: "", caption: "PGDY" },
-      { photo: "", caption: "Yoga Instructor Course" }
-    ]
-  },
-
-  art: {
-    about: "I also teach art at Oum Yoga Peeth.",
-    studies: [
-      { year: "2020–2021", title: "Fine Art Visharad", place: "Sarbabharatiya Sangeet-O-Sanskriti Parishad" }
-    ],
-    gallery: [
-      { photo: "", caption: "My artwork" },
-      { photo: "", caption: "Art class" },
-      { photo: "", caption: "Students' work" },
-      { photo: "", caption: "Fine Art Visharad certificate" }
-    ]
-  }
+  slides: [p("teach1.jpg", "Teaching at Oum Yoga Peeth"), p("teach2.jpg", "Asana practice"), p("teach3.jpg", "With my students")],
+  studies: [
+    ["Ongoing", "M.Sc.", "S-VYASA"],
+    ["2025", "Diploma in Yoga (PGDY)", "Jadavpur University"],
+    ["2024", "Yoga Instructor Course", "Swami Vivekananda Yoga Anusandhana Samsthana (S-VYASA)"],
+    ["2023", "2nd place", "Uttarbanga Yoga Mahotsav"],
+    ["2022–23", "Yoga Visharad", "Sarbabharatiya Sangeet-O-Sanskriti Parishad"]
+  ],
+  certificates: [
+    p("cert-pgdy.jpg", "Diploma in Yoga, Jadavpur University"),
+    p("cert-yic.jpg", "Yoga Instructor Course, S-VYASA"),
+    p("cert-visharad.jpg", "Yoga Visharad"),
+    p("cert-mahotsav.jpg", "2nd place, Uttarbanga Yoga Mahotsav 2023"),
+    p("cert-sports1.jpg", "Participation, Yoga Sports Society"),
+    p("cert-sports2.jpg", "Participation, Yoga Sports Society")
+  ],
+  competitions: [p("comp1.jpg", "Competition at Oum Yoga Peeth"), p("comp2.jpg", "Participants"), p("comp3.jpg", "Prize giving")],
+  art: [p("cert-art.jpg", "Shilpa (Fine Art) Visharad, 2020–21"), p("art1.jpg", "My artwork"), p("art2.jpg", "Art class")],
+  treks: [p("trek1.jpg", "Annapurna"), p("trek2.jpg", "Annapurna"), p("trek-cert1.jpg", "Trekking certificate"), p("trek-prize1.jpg", "Trekking prize")]
 };
