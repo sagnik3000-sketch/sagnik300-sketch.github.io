@@ -10,7 +10,7 @@ const SITE = {
   phone: "",
   highlights: [["15", "years in yoga"], ["2nd", "place, Uttarbanga Yoga Mahotsav 2023"], ["2×", "Annapurna climbs"]],
 
-  slides: [p("yoga-5.jpeg", "Teaching at Oum Yoga Peeth"), p("yoga-6.jpeg", "A"), p("yogaday-2026.jpeg", "With my students")],
+  slides: [p("yoga-5.jpeg", "Teaching at Oum Yoga Peeth"), p("yoga-6.jpeg", "With my yoga family"), p("yogaday-2026.jpeg", "With my students")],
   studies: [
     ["Ongoing", "M.Sc.", "S-VYASA"],
     ["2025", "Diploma in Yoga (PGDY)", "Jadavpur University"],
@@ -34,7 +34,8 @@ const SITE = {
     p("cert-sports1.jpg", "Participation, Yoga Sports Society"),
     p("cert-sports2.jpg", "Participation, Yoga Sports Society")
   ],
-  competitions: [p("comp1.jpg", "Competition at Oum Yoga Peeth"), p("yoga-certificate-distribution-2", "Certificate distribution"), p("yoga-certificate-distribution-1.jpg", "Prize giving")],
-  art: [p("cert-art.jpg", "Shilpa (Fine Art) Visharad, 2020–21"), p("art1.jpg", "My artwork"), p("art2.jpg", "Art class")],
-  treks: [p("trek1.jpg", "Annapurna"), p("trek2.jpg", "Annapurna"), p("trek-cert1.jpg", "Trekking certificate"), p("trek-prize1.jpg", "Trekking prize")]
+  competitions: [p("yoga-7-2026.jpeg", "Competition at Oum Yoga Peeth"), p("yoga-certificate-distribution-2.jpeg", "Certificate distribution"), p("yoga-certificate-distribution-1.jpeg", "Prize giving")],
+  art: [p("art-2.jpg", "Shilpa (Fine Art) Visharad, 2020–21"), p("art6.jpg", "My artwork"), p("art5.jpg", "Art class")],
+  treks: [p("mountain-trecking-1st-price.jpeg", "Mountain Trekking 1st Price")]
+  // p("trek2.jpg", ""), p("trek-cert1.jpg", "Trekking certificate"), p("trek-prize1.jpg", "Trekking prize")
 };
