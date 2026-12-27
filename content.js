@@ -34,7 +34,7 @@ const SITE = {
     p("cert-sports1.jpg", "Participation, Yoga Sports Society"),
     p("cert-sports2.jpg", "Participation, Yoga Sports Society")
   ],
-  competitions: [p("yoga-7-2026.jpeg", "Competition at Oum Yoga Peeth"), p("yoga-certificate-distribution-2.jpeg", "Certificate distribution"), p("yoga-certificate-distribution-1.jpeg", "Prize giving")],
+  competitions: [p("yoga-7-2026.jpeg", "Competition at Oum Yoga Peeth"), p("yoga-distribution-3.jpeg", "Certificate distribution"), p("yoga-certificate-distribution-1.jpeg", "Prize giving")],
   art: [p("art-2.jpg", "Shilpa (Fine Art) Visharad, 2020–21"), p("art6.jpg", "My artwork"), p("art5.jpg", "Art class")],
   treks: [p("mountain-trecking-1st-price.jpeg", "Mountain Trekking 1st Price")]
   // p("trek2.jpg", ""), p("trek-cert1.jpg", "Trekking certificate"), p("trek-prize1.jpg", "Trekking prize")
